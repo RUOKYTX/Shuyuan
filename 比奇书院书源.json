@@ -1,0 +1,59 @@
+[
+  {
+    "bookSourceName": "比奇书院",
+    "bookSourceUrl": "https://m.biqisy.com",
+    "bookSourceType": 0,
+    "bookSourceGroup": "小说",
+    "bookSourceComment": "比奇书院手机版 - 全文字小说阅读网",
+    "customOrder": 0,
+    "enabled": true,
+    "enabledExplore": true,
+    "header": "{\"User-Agent\": \"Mozilla/5.0 (Linux; Android 10; SM-G960U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/88.0.4324.181 Mobile Safari/537.36\"}",
+    "searchUrl": "https://m.biqisy.com/search.html, {\n  \"method\": \"POST\",\n  \"body\": \"369koolearn={{key}}\"\n}",
+    "exploreUrl": "玄幻::https://m.biqisy.com/xuanhuan/\n武侠::https://m.biqisy.com/wuxia/\n都市::https://m.biqisy.com/dushi/\n历史::https://m.biqisy.com/lishi/\n游戏::https://m.biqisy.com/youxi/\n科幻::https://m.biqisy.com/kehuan/\n其他::https://m.biqisy.com/qita/\n全本::https://m.biqisy.com/wanben/\n排行榜::https://m.biqisy.com/top.html",
+    "ruleSearch": {
+      "bookList": "//div[@class='recommend mybook']//div[@class='hot_sale']",
+      "name": "//p[@class='title']/text()",
+      "author": "//p[@class='author']/text()##作者：",
+      "kind": "",
+      "wordCount": "",
+      "lastChapter": "",
+      "intro": "",
+      "coverUrl": "",
+      "bookUrl": "//a/@href"
+    },
+    "ruleExplore": {
+      "bookList": "//div[@class='hot']//div[@class='item'] | //div[@class='block']//ul[@class='lis']/li",
+      "name": "//dt[@class='name']/a/text() | //span[@class='s2']/a/text()",
+      "author": "//dt[@class='name']/span/text() | //span[@class='s3']/text()",
+      "kind": "//span[@class='s1']/text()",
+      "wordCount": "",
+      "lastChapter": "//dd/span[contains(text(),'最新')]/a/text() | //div[@class='book_last']//dd[1]/a/text()",
+      "intro": "//div[@class='book_about']//dd/text() | //div[@class='p10']//dd/text()",
+      "coverUrl": "//div[@class='cover']//img/@src | //div[@class='image']//img/@src",
+      "bookUrl": "//dt[@class='name']/a/@href | //span[@class='s2']/a/@href"
+    },
+    "ruleBookInfo": {
+      "init": "",
+      "name": "//dt[@class='name']/text()",
+      "author": "//dd[@class='dd_box']/span[contains(text(),'作者')]/text()##作者：",
+      "kind": "//dd[@class='dd_box']/span[contains(text(),'分类')]/text()##分类：",
+      "wordCount": "//dd[@class='dd_box']/span[contains(text(),'字数')]/text()##字数：",
+      "lastChapter": "//dd/span[contains(text(),'最新')]/a/text()",
+      "intro": "//div[@class='book_about']//dd/text()",
+      "coverUrl": "//div[@class='cover']//img/@src",
+      "tocUrl": "//div[@class='book_last']//a[contains(@href,'/read/')]/@href"
+    },
+    "ruleToc": {
+      "chapterList": "//div[@class='book_last']//dl/dd/a",
+      "chapterName": "text()",
+      "chapterUrl": "@href",
+      "nextTocUrl": "//div[@class='fenye']//a[contains(text(),'下一页')]/@href"
+    },
+    "ruleContent": {
+      "content": "//div[@id='chaptercontent']/html()",
+      "nextContentUrl": "//a[@class='Readpage_up' and contains(text(),'下一章')]/@href",
+      "replaceRegex": ""
+    }
+  }
+]
